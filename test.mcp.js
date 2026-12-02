@@ -568,6 +568,19 @@ await test('Plugins & skills: manifests are valid JSON, valid semver, and refere
     assert.doesNotMatch(text, /\b(npx|uvx|pipx|bun|npm)\b/i, `${rel} must not mention package launchers`);
     assert.doesNotMatch(text, /\$[A-Z_]+/, `${rel} must not reference shell env vars`);
   }
+
+  // Official MCP Registry manifest (server.json) declares both npm stdio and hosted Streamable HTTP remote
+  const registry = JSON.parse(readFileSync(new URL('./server.json', import.meta.url), 'utf8'));
+  assert.equal(registry.name, 'io.github.nextmsg-app/mcp');
+  assert.ok(registry.description.length > 0 && registry.description.length <= 100);
+  assert.equal(registry.packages?.[0]?.identifier, '@nextmsg/mcp');
+  assert.equal(registry.remotes?.[0]?.type, 'streamable-http');
+  assert.equal(registry.remotes?.[0]?.url, 'https://api.nextmsg.app/mcp');
+  const authHeader = registry.remotes?.[0]?.headers?.find((h) => h.name === 'Authorization');
+  assert.ok(authHeader, 'server.json remote missing Authorization header');
+  assert.equal(authHeader.isRequired, true);
+  assert.equal(authHeader.isSecret, true);
+  assert.equal(authHeader.variables?.nextmsg_key?.isSecret, true);
 });
 
 mock.close();

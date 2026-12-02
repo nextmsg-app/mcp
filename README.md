@@ -9,6 +9,7 @@
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server and CLI notifier for [NextMsg](https://nextmsg.app).
 
 - **npm:** [npmjs.com/package/@nextmsg/mcp](https://www.npmjs.com/package/@nextmsg/mcp), run it with `npx -y @nextmsg/mcp`
+- **Remote MCP (Streamable HTTP):** `https://api.nextmsg.app/mcp` with `Authorization: Bearer nextmsg_live_…` (no local Node.js install; discovery card at [`/.well-known/mcp/server-card.json`](https://api.nextmsg.app/.well-known/mcp/server-card.json))
 - **Source:** [github.com/nextmsg-app/mcp](https://github.com/nextmsg-app/mcp)
 - **Guides:** [nextmsg.app/guides](https://nextmsg.app/guides/) (Claude Code, Cursor, Codex, Antigravity, GitHub Actions, AWS and more)
 
