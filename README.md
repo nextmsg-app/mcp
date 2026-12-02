@@ -124,7 +124,7 @@ npx @nextmsg/mcp -- "-1 tests failing"
 
 This repository also ships ready-to-use plugin manifests and a shared [AgentSkills](https://agentskills.io) skill ([`skills/nextmsg/SKILL.md`](./skills/nextmsg/SKILL.md)):
 
-- **Claude (Plugin Bundle):** packaged via [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) + [`.mcp.json`](./.mcp.json)
+- **Claude (Official Directory Plugin Bundle):** remote MCP bundle at [`claude-plugin/`](./claude-plugin/) connecting to `https://api.nextmsg.app/mcp` via `userConfig` (no local install required)
 - **Cursor (Plugin):** packaged via [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) + [`mcp.json`](./mcp.json)
 - **Antigravity:** packaged via [`plugin.json`](./plugin.json) + [`mcp_config.json`](./mcp_config.json) (`agy plugin install https://github.com/nextmsg-app/mcp`)
 - **OpenClaw (ClawHub) & Hermes Agent:** install the shared skill directly for 24/7 one-way scheduled briefings and cron alerts (`hermes skills install nextmsg-app/mcp/skills/nextmsg`)

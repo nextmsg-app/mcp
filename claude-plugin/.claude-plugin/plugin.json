@@ -1,0 +1,38 @@
+{
+  "name": "nextmsg",
+  "version": "1.1.3",
+  "description": "One-way push notifications to your phone for daily reports, builds, cron jobs, and server alerts. No account required.",
+  "author": {
+    "name": "NextMsg",
+    "url": "https://nextmsg.app"
+  },
+  "homepage": "https://nextmsg.app",
+  "repository": "https://github.com/nextmsg-app/mcp",
+  "license": "MIT",
+  "keywords": [
+    "notifications",
+    "push",
+    "alerts",
+    "mobile",
+    "cron",
+    "devops",
+    "mcp"
+  ],
+  "userConfig": {
+    "send_key": {
+      "type": "string",
+      "title": "NextMsg Send Key",
+      "description": "Send key from NextMsg -> Settings -> Send keys -> Add send key -> Copy a key (starts with nextmsg_live_).",
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "nextmsg": {
+      "type": "http",
+      "url": "https://api.nextmsg.app/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.send_key}"
+      }
+    }
+  }
+}
