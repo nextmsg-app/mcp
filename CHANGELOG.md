@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.4
+
+- Added standard MCP tool annotations (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on `notify_human`
+- Added hosted Remote MCP Streamable HTTP endpoint (`https://api.nextmsg.app/mcp`) and 512×512 icon to `server.json` (MCP Registry) and README
+- Added official plugin manifests and shared AgentSkills skill (`skills/nextmsg/SKILL.md`) for Claude (`claude-plugin/`), Cursor (`.cursor-plugin/`), Antigravity (`plugin.json` + `mcp_config.json`), OpenClaw (ClawHub), and Hermes Agent
+- Updated root `.mcp.json` to invoke `npx -y @nextmsg/mcp` for universal compatibility across plugin directories
+
 ## 1.1.3
 
 - Wording for NextMsg 1.6: pairing codes come from **Settings → Send keys → Add send key → Use a pairing code** (with a fallback hint for older app versions), and every send key is equal and individually revocable
