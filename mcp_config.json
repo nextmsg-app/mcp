@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "nextmsg": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@nextmsg/mcp"
+      ]
+    }
+  }
+}
