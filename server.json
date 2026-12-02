@@ -2,8 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.nextmsg-app/mcp",
   "title": "NextMsg",
-  "description": "Push notifications to your phone from AI agents: a notify_human tool via the NextMsg app.",
+  "description": "Push notifications to your phone from AI agents, cron, and daily reports via NextMsg.",
   "websiteUrl": "https://nextmsg.app",
+  "icons": [
+    {
+      "src": "https://nextmsg.app/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "repository": {
     "url": "https://github.com/nextmsg-app/mcp",
     "source": "github"
@@ -24,6 +31,30 @@
           "isRequired": false,
           "isSecret": true,
           "format": "string"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.nextmsg.app/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer authentication header using your NextMsg send key.",
+          "value": "Bearer {nextmsg_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "nextmsg_key": {
+              "description": "Your NextMsg send key (nextmsg_live_...) from the app: Settings > Send keys > Add send key > Copy a key.",
+              "isRequired": true,
+              "isSecret": true,
+              "format": "string",
+              "placeholder": "nextmsg_live_..."
+            }
+          }
         }
       ]
     }
