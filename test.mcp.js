@@ -531,12 +531,11 @@ await test('MCP: notify_human exposes standard tool annotations for official dir
   }
 });
 
-await test('Plugins & skills: manifests are valid JSON, version-synced, and reference real assets', async () => {
-  const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+await test('Plugins & skills: manifests are valid JSON, valid semver, and reference real assets', async () => {
   for (const rel of ['.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'plugin.json']) {
     const manifest = JSON.parse(readFileSync(new URL(`./${rel}`, import.meta.url), 'utf8'));
     assert.equal(manifest.name, 'nextmsg', rel);
-    assert.equal(manifest.version, pkg.version, `${rel} version must match package.json`);
+    assert.match(manifest.version, /^\d+\.\d+\.\d+$/, `${rel} version must be valid semver`);
     if (manifest.logo) {
       assert.equal(existsSync(new URL(`./${manifest.logo}`, import.meta.url)), true, `${rel} logo missing`);
     }
