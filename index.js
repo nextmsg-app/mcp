@@ -477,6 +477,13 @@ const TOOLS = [
       },
       required: ['message'],
       additionalProperties: false
+    },
+    annotations: {
+      title: 'Send phone push notification',
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true
     }
   }
 ];

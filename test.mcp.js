@@ -512,6 +512,43 @@ await test('CLI: --pair with a message, or two modes, fails without claiming', a
   assert.equal(claims.length, 0);
 });
 
+await test('MCP: notify_human exposes standard tool annotations for official directories', async () => {
+  const m = startMcp();
+  try {
+    await m.request(1, 'initialize', { protocolVersion: '2025-06-18' });
+    const list = await m.request(2, 'tools/list', {});
+    const tool = list.result.tools[0];
+    assert.equal(tool.name, 'notify_human');
+    assert.deepEqual(tool.annotations, {
+      title: 'Send phone push notification',
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
+      openWorldHint: true
+    });
+  } finally {
+    m.stop();
+  }
+});
+
+await test('Plugins & skills: manifests are valid JSON, version-synced, and reference real assets', async () => {
+  const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+  for (const rel of ['.claude-plugin/plugin.json', '.cursor-plugin/plugin.json', 'plugin.json']) {
+    const manifest = JSON.parse(readFileSync(new URL(`./${rel}`, import.meta.url), 'utf8'));
+    assert.equal(manifest.name, 'nextmsg', rel);
+    assert.equal(manifest.version, pkg.version, `${rel} version must match package.json`);
+    if (manifest.logo) {
+      assert.equal(existsSync(new URL(`./${manifest.logo}`, import.meta.url)), true, `${rel} logo missing`);
+    }
+  }
+  for (const rel of ['.mcp.json', 'mcp.json', 'mcp_config.json']) {
+    const cfg = JSON.parse(readFileSync(new URL(`./${rel}`, import.meta.url), 'utf8'));
+    assert.ok(cfg.mcpServers?.nextmsg?.command, `${rel} missing mcpServers.nextmsg.command`);
+  }
+  const skill = readFileSync(new URL('./skills/nextmsg/SKILL.md', import.meta.url), 'utf8');
+  assert.match(skill, /^---\nname: nextmsg\ndescription:/);
+});
+
 mock.close();
 for (const dir of configDirs) rmSync(dir, { recursive: true, force: true });
 console.log(`\n${passed} passed${process.exitCode ? ', some FAILED' : ''}`);
