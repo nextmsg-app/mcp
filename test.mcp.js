@@ -555,6 +555,8 @@ await test('Plugins & skills: manifests are valid JSON, version-synced, and refe
   assert.equal(claudePlugin.name, 'nextmsg');
   assert.equal(claudePlugin.version, pkg.version);
   assert.equal(claudePlugin.displayName, undefined);
+  assert.equal(claudePlugin.privacyPolicyUrl, 'https://nextmsg.app/privacy');
+  assert.equal(existsSync(new URL('./claude-plugin/.claude-plugin/icon.png', import.meta.url)), true);
   assert.equal(claudePlugin.userConfig?.send_key?.sensitive, true);
   assert.deepEqual(claudePlugin.mcpServers?.nextmsg, {
     type: 'http',

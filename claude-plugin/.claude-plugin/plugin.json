@@ -7,6 +7,7 @@
     "url": "https://nextmsg.app"
   },
   "homepage": "https://nextmsg.app",
+  "privacyPolicyUrl": "https://nextmsg.app/privacy",
   "repository": "https://github.com/nextmsg-app/mcp",
   "license": "MIT",
   "keywords": [
