@@ -1,9 +1,10 @@
 {
   "mcpServers": {
     "nextmsg": {
-      "command": "node",
+      "command": "npx",
       "args": [
-        "${CLAUDE_PLUGIN_ROOT}/index.js"
+        "-y",
+        "@nextmsg/mcp"
       ]
     }
   }
