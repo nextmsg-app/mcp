@@ -547,6 +547,25 @@ await test('Plugins & skills: manifests are valid JSON, version-synced, and refe
   }
   const skill = readFileSync(new URL('./skills/nextmsg/SKILL.md', import.meta.url), 'utf8');
   assert.match(skill, /^---\nname: nextmsg\ndescription:/);
+
+  // Remote Claude Directory plugin subfolder (claude-plugin/) must contain no local scripts or banned launchers
+  const claudePlugin = JSON.parse(
+    readFileSync(new URL('./claude-plugin/.claude-plugin/plugin.json', import.meta.url), 'utf8')
+  );
+  assert.equal(claudePlugin.name, 'nextmsg');
+  assert.equal(claudePlugin.version, pkg.version);
+  assert.equal(claudePlugin.displayName, undefined);
+  assert.equal(claudePlugin.userConfig?.send_key?.sensitive, true);
+  assert.deepEqual(claudePlugin.mcpServers?.nextmsg, {
+    type: 'http',
+    url: 'https://api.nextmsg.app/mcp',
+    headers: { Authorization: 'Bearer ${user_config.send_key}' }
+  });
+  for (const rel of ['claude-plugin/skills/nextmsg/SKILL.md', 'claude-plugin/README.md']) {
+    const text = readFileSync(new URL(`./${rel}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(text, /\b(npx|uvx|pipx|bun|npm)\b/i, `${rel} must not mention package launchers`);
+    assert.doesNotMatch(text, /\$[A-Z_]+/, `${rel} must not reference shell env vars`);
+  }
 });
 
 mock.close();
