@@ -19,4 +19,4 @@ Send one-way push notifications from Claude directly to your iPhone or Android d
 - **Not end-to-end encrypted:** The server reads message text to deliver the push via APNs/FCM and deletes messages automatically after 72 hours. Do not send secrets or passwords.
 - **Limits:** Free tier includes 100 messages/month and 2 active send keys. Optional one-time Pro upgrade offers unlimited messages (5,000/day fair use) and 20 send keys.
 
-Full API docs, guides, and privacy policy: [nextmsg.app](https://nextmsg.app) · [Docs](https://nextmsg.app/docs) · [Privacy](https://nextmsg.app/privacy) · [Support](https://nextmsg.app/support)
+Full API docs, guides, and policies: [nextmsg.app](https://nextmsg.app) · [Docs](https://nextmsg.app/docs) · [Privacy](https://nextmsg.app/privacy) · [Terms](https://nextmsg.app/terms) · [Support](https://nextmsg.app/support)
